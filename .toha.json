@@ -24,6 +24,7 @@
           "check.publish checkpoint-proof.yml app follows=github-release,homebrew tag-input=version secrets=CHECKPOINT_PROOF",
           "record_release record.yml app follows=github-release"
         ],
+        "release_contents_check": true,
         "release_model": {
           "$schema": "https://intentional.foo/schemas/release-model/1",
           "paths": {
@@ -67,7 +68,7 @@
           },
           "workspace_tags": {}
         },
-        "requires_pull_requests": false,
+        "requires_pull_requests": true,
         "targets": [
           "github-release",
           "homebrew"
@@ -75,7 +76,7 @@
       },
       "commit": null,
       "context": {},
-      "generated": "2026-12-15T21:40:35.364941676-08:00[America/Los_Angeles]",
+      "generated": "2026-12-15T21:44:03.410342702-08:00[America/Los_Angeles]",
       "parts": [],
       "paths": {
         ".github/actions/intentional-release/branch-refs.sh": {
@@ -243,6 +244,11 @@
           "mode": "100644",
           "origin": "toha"
         },
+        ".github/workflows/release-contents.yml": {
+          "blob": "7a4aad05b7fd13d3d5542b3b9b2d8f095a1b9672",
+          "mode": "100644",
+          "origin": "toha"
+        },
         ".github/workflows/release.yml": {
           "blob": "71c8f5b3e4250ecad45cf69cff76cf4f74904537",
           "mode": "100644",
@@ -254,7 +260,7 @@
           "origin": "toha"
         },
         ".github/workflows/version.yml": {
-          "blob": "493a1ff50c19d31057fe9a423563f87e5ee619c3",
+          "blob": "220e281cd521ee04b2665469516ac2ef2701b527",
           "mode": "100644",
           "origin": "toha"
         }
