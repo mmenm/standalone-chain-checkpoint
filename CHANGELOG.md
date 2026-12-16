@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.5
+
+### Fixes
+
+- Release the pull request checkpoint change.
+
 ## 0.0.4
 
 ### Fixes
