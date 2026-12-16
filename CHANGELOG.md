@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.3
+
+### Fixes
+
+- Carry the draft-integrity checkpoint change into published releases.
+
 ## 0.0.2
 
 ### Fixes
