@@ -11,3 +11,5 @@ Record the second change queued during the checkpoint release.
 Carry the draft-integrity checkpoint change into published releases.
 
 Keep the checkpoint changes after abandonment.
+
+Release the pull request checkpoint change.
