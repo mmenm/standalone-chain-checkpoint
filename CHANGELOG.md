@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.4
+
+### Fixes
+
+- Keep the checkpoint changes after abandonment.
+
 ## 0.0.3
 
 ### Fixes
