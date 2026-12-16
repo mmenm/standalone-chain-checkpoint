@@ -1,0 +1,22 @@
+name: Record trial announcement
+description: Exercise the standalone chain in the scratch repository.
+inputs:
+  release:
+    required: true
+  release-url:
+    required: true
+  notes:
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        TAG: ${{ inputs.release }}
+        URL: ${{ inputs.release-url }}
+        NOTES: ${{ inputs.notes }}
+      run: |
+        test "$TAG" = "$GITHUB_REF_NAME"
+        test "$URL" = "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$TAG"
+        grep -F 'checkpoint' <<<"$NOTES"
+        echo "Announced $TAG at $URL." >> "$GITHUB_STEP_SUMMARY"

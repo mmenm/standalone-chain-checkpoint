@@ -1,0 +1,9 @@
+name: Record release tag
+on: workflow_call
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - run: echo "Recorded released tag $GITHUB_REF_NAME."

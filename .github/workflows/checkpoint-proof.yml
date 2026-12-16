@@ -1,0 +1,26 @@
+name: Check published destinations
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+    secrets:
+      CHECKPOINT_PROOF:
+        required: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - env:
+          TAG: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+          PROOF: ${{ secrets.CHECKPOINT_PROOF }}
+        run: |
+          test "$TAG" = "$GITHUB_REF_NAME"
+          [[ "$PROOF" =~ ^[a-f0-9]{48}$ ]]
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft' | grep -Fx false
+          gh api repos/mmenm/homebrew-trial/contents/Formula/standalone-chain-checkpoint.rb --jq .content | base64 -d | grep -F "version \"$TAG\""
+          echo "Hook received its required secret and tag $TAG and verified both destinations."
