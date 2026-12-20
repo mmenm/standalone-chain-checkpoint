@@ -1,0 +1,17 @@
+name: Spike env abandon
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: spike-env-approval
+  cancel-in-progress: false
+  queue: max
+
+permissions: {}
+
+jobs:
+  abandon:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "abandon run=${{ github.run_id }} start=$(date -u +%FT%TZ)"
