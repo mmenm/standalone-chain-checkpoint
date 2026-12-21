@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.9
+
+### Fixes
+
+- checkpoint step 3 full green release after abandon of 0.0.8
+
 ## 0.0.8
 
 ### Fixes
