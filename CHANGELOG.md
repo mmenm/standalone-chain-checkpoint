@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.7
+
+### Fixes
+
+- Checkpoint pending intent held behind waiting environment approval (for abandon test)
+
 ## 0.0.6
 
 ### Fixes
