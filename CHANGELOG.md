@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.6
+
+### Fixes
+
+- Checkpoint Step 3 GitHub environment approval
+
 ## 0.0.5
 
 ### Fixes
