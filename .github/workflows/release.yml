@@ -38,6 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write # creates and deletes the release's claim, a custom ref
+      actions: read # verifies the approval environment has required reviewers before approve
     outputs:
       claimed: ${{ steps.claim.outputs.claimed }}
       tags: ${{ steps.claim.outputs.tags }}
@@ -52,6 +53,12 @@ jobs:
           RELEASE: ${{ inputs.release }}
           PLAN: ${{ inputs.plan }}
         run: bash .github/actions/intentional-release/release/claim.sh "$RELEASE" "$PLAN"
+      - name: Check the approval environment
+        if: steps.claim.outputs.claimed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVAL_ENVIRONMENT: "production"
+        run: bash .github/actions/intentional-release/release/check-environment.sh "$APPROVAL_ENVIRONMENT"
 
   build:
     needs: claim
@@ -90,8 +97,22 @@ jobs:
       step: "smoked:homebrew"
       staged: ${{ needs.build.outputs.staged }}
 
-  publish-github-release:
+  approve:
+    name: Approve production
     needs: [claim, build, smoke-github-release, smoke-homebrew]
+    if: >-
+      !failure() && !cancelled() && needs.claim.outputs.claimed == 'true' && needs.build.result == 'success'
+    environment: "production"
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Record approval
+        env:
+          RELEASE: ${{ inputs.release }}
+        run: echo "Approved release $RELEASE for production."
+
+  publish-github-release:
+    needs: [claim, build, smoke-github-release, smoke-homebrew, approve]
     if: >-
       !failure() && !cancelled() && needs.claim.outputs.claimed == 'true' && needs.build.result == 'success' &&
       fromJSON(inputs.plan).targets['github-release'].kind == 'github-release'
@@ -103,7 +124,7 @@ jobs:
       staged: ${{ needs.build.outputs.staged }}
 
   publish-homebrew:
-    needs: [claim, build, smoke-github-release, smoke-homebrew, publish-github-release]
+    needs: [claim, build, smoke-github-release, smoke-homebrew, approve, publish-github-release]
     if: >-
       !failure() && !cancelled() && needs.claim.outputs.claimed == 'true' && needs.build.result == 'success' &&
       fromJSON(inputs.plan).targets['homebrew'].kind == 'homebrew'
@@ -117,7 +138,7 @@ jobs:
       FORMULAE_PUBLISH_KEY: ${{ secrets.FORMULAE_PUBLISH_KEY }}
 
   hook-check_dpublish:
-    needs: [claim, build, smoke-github-release, smoke-homebrew, publish-github-release, publish-homebrew]
+    needs: [claim, build, smoke-github-release, smoke-homebrew, approve, publish-github-release, publish-homebrew]
     if: >-
       !failure() && !cancelled() && needs.claim.outputs.claimed == 'true' && needs.build.result == 'success' &&
       fromJSON(inputs.plan).hooks['check.publish'].release_unit == 'app'
@@ -130,7 +151,7 @@ jobs:
       CHECKPOINT_PROOF: ${{ secrets.CHECKPOINT_PROOF }}
 
   hook-record__release:
-    needs: [claim, build, smoke-github-release, smoke-homebrew, publish-github-release]
+    needs: [claim, build, smoke-github-release, smoke-homebrew, approve, publish-github-release]
     if: >-
       !failure() && !cancelled() && needs.claim.outputs.claimed == 'true' && needs.build.result == 'success' &&
       fromJSON(inputs.plan).hooks['record_release'].release_unit == 'app'
@@ -139,7 +160,7 @@ jobs:
     uses: ./.github/workflows/record.yml
 
   announce:
-    needs: [claim, build, smoke-github-release, smoke-homebrew, publish-github-release, publish-homebrew, hook-check_dpublish, hook-record__release]
+    needs: [claim, build, smoke-github-release, smoke-homebrew, approve, publish-github-release, publish-homebrew, hook-check_dpublish, hook-record__release]
     if: >-
       !failure() && !cancelled() && needs.claim.outputs.claimed == 'true' && needs.build.result == 'success'
     permissions:
@@ -152,7 +173,7 @@ jobs:
 
   end:
     name: End the release
-    needs: [claim, build, smoke-github-release, smoke-homebrew, publish-github-release, publish-homebrew, hook-check_dpublish, hook-record__release, announce]
+    needs: [claim, build, smoke-github-release, smoke-homebrew, approve, publish-github-release, publish-homebrew, hook-check_dpublish, hook-record__release, announce]
     if: >-
       !failure() && !cancelled() && needs.claim.outputs.claimed == 'true' && needs.build.result == 'success'
     runs-on: ubuntu-latest
