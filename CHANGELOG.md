@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.8
+
+### Fixes
+
+- checkpoint step 3 environment approval full green and abandon proof
+
 ## 0.0.7
 
 ### Fixes
