@@ -119,14 +119,6 @@ jobs:
         env:
           BUILDS: "linux"
         run: bash .github/actions/intentional-release/builds/collect.sh
-      - name: Write the Homebrew formula
-        if: contains(fromJSON(env.TARGETS), 'homebrew')
-        uses: "./.github/actions/homebrew-formula"
-        with:
-          release: ${{ steps.describe.outputs.staging-tag }}
-          version: ${{ fromJSON(steps.describe.outputs.versions)['app'] }}
-          files-directory: ${{ env.STAGED }}/github-release
-          output: ${{ env.STAGED }}/homebrew/standalone-chain-checkpoint.rb
       - name: Save the prepared files for the staging job
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

@@ -19,12 +19,7 @@
         "github_release_recipe": "./.github/actions/build-release",
         "github_release_rehearse": false,
         "github_release_smoke_recipe": "./.github/actions/smoke-release",
-        "homebrew_formula": "Formula/standalone-chain-checkpoint.rb",
-        "homebrew_formula_recipe": "./.github/actions/homebrew-formula",
-        "homebrew_from_release": true,
-        "homebrew_tap": "mmenm/homebrew-trial",
         "hooks": [
-          "check.publish checkpoint-proof.yml app follows=github-release,homebrew tag-input=version secrets=CHECKPOINT_PROOF",
           "record_release record.yml app follows=github-release"
         ],
         "release_model": {
@@ -72,13 +67,12 @@
         },
         "requires_pull_requests": false,
         "targets": [
-          "github-release",
-          "homebrew"
+          "github-release"
         ]
       },
       "commit": null,
       "context": {},
-      "generated": "2026-12-20T20:54:36.591931-08:00[America/Los_Angeles]",
+      "generated": "2026-12-20T21:07:00.120182339-08:00[America/Los_Angeles]",
       "parts": [],
       "paths": {
         ".github/actions/intentional-release/branch-refs.sh": {
@@ -217,7 +211,7 @@
           "origin": "toha"
         },
         ".github/intentional/plan.json": {
-          "blob": "9bc97f1483eff4d886927e0befbc7fc270a8575e",
+          "blob": "cc71b6cfa6e0cb1a40b08fd456c398c3fcef3e07",
           "mode": "100644",
           "origin": "toha"
         },
@@ -237,7 +231,7 @@
           "origin": "toha"
         },
         ".github/workflows/build.yml": {
-          "blob": "bb6a5433df8dd0d6040306ac4012d37729c97439",
+          "blob": "423feff276e86c85602e34c8d46d6edef9dde59e",
           "mode": "100644",
           "origin": "toha"
         },
@@ -246,18 +240,13 @@
           "mode": "100644",
           "origin": "toha"
         },
-        ".github/workflows/publish-homebrew.yml": {
-          "blob": "eaf508d898ae1353c5ec2c6bbb9f9a4cd4e2782d",
-          "mode": "100644",
-          "origin": "toha"
-        },
         ".github/workflows/release.yml": {
-          "blob": "14bc2836f41a1cc88d8897507df980717e452bb8",
+          "blob": "1a9a9ccad9ad08eef1b54041ffaa7ebde5847b83",
           "mode": "100644",
           "origin": "toha"
         },
         ".github/workflows/smoke.yml": {
-          "blob": "bb5cf07a88518b8cc07f33281960c7e9a5eb0eda",
+          "blob": "09b22c9f408aded2723807a3b856b486c2fbab83",
           "mode": "100644",
           "origin": "toha"
         },

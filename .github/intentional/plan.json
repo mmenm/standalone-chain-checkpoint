@@ -5,28 +5,9 @@
       "release_unit": "app",
       "follows": [],
       "consumer_path": {}
-    },
-    "homebrew": {
-      "kind": "homebrew",
-      "release_unit": "app",
-      "follows": [
-        "github-release"
-      ],
-      "consumer_path": {
-        "path": "Formula/standalone-chain-checkpoint.rb",
-        "repository": "mmenm/homebrew-trial"
-      }
     }
   },
   "hooks": {
-    "check.publish": {
-      "release_unit": "app",
-      "follows": [
-        "github-release",
-        "homebrew"
-      ],
-      "tag_input": "version"
-    },
     "record_release": {
       "release_unit": "app",
       "follows": [
@@ -38,10 +19,7 @@
   "workflows": {
     "built": "build.yml",
     "smoked:github-release": "smoke.yml",
-    "smoked:homebrew": "smoke.yml",
     "published:github-release": "publish-github-release.yml",
-    "published:homebrew": "publish-homebrew.yml",
-    "ran:check.publish": "checkpoint-proof.yml",
     "ran:record_release": "record.yml",
     "announced": "announce.yml"
   }
